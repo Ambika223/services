@@ -1,0 +1,10 @@
+<ul class="list-group">
+    <li class="list-group-item d-flex justify-content-between" *ngFor="let post of postsArr">
+        <strong>{{post.title}}</strong>
+        <div>
+            <button mat-raised-button color="primary" class="mr-3">Edit</button>
+            <button mat-raised-button color="warn" (click)="onRemove(post.id)">Remove</button>
+        </div>
+    </li>
+
+</ul>

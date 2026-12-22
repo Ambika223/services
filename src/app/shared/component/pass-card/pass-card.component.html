@@ -1,0 +1,22 @@
+<mat-card class="mb-3">
+    <mat-card-title>
+        <div class="form-group d-flex align-items-center">
+            <span class="dot" [ngClass]="{
+            'checkedIn':passObj.checkedIn,
+            'notCheckedIn':!passObj.checkedIn
+            }"></span>
+            <input type="text" class="form-control" [value]="passObj.fullname" [disabled]="!isInEditMode" #fullname>
+        </div>
+        <!-- <h2>{{passObj.fullname}}</h2> -->
+    </mat-card-title>
+    <mat-card-content>
+        <p>{{(passObj.checkInDate)?(passObj.checkInDate|date):'Not Yet CheckedIn'}}</p>
+        <p>{{passObj.children?passObj.children.length:0}}</p>
+    </mat-card-content>
+    <mat-card-actions class="d-flex justify-content-between">
+        <button mat-raised-button color="primary" *ngIf="!isInEditMode" (click)="isInEditMode=true">Edit</button>
+        <button mat-raised-button color="primary" *ngIf="isInEditMode" (click)="onUpdatePass()">Done</button>
+        <button mat-raised-button color="warn" (click)="onRemovepass(passObj.id)"
+            [disabled]="isInEditMode">Remove</button>
+    </mat-card-actions>
+</mat-card>

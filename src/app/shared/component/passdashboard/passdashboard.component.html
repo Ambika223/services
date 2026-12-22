@@ -1,0 +1,22 @@
+<div class="container mt-5">
+    <h2 class="text-center">Passenger Task using Services</h2>
+    <div class="row">
+        <div class="col-12 mb-5">
+            <app-pass-count [totalcount]="passengerArr.length" [checkedIndate]="checkInArr.length"></app-pass-count>
+            <div class="card">
+                <div class="card-body">
+                    <ul class="list-group">
+                        <li *ngFor="let pass of passengerArr" class="list-group-item">{{pass.fullname}}</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12" *ngFor="let pass of passengerArr">
+            <app-pass-card [passObj]="pass" (emitRemovePass)="onRemove($event)"></app-pass-card>
+
+        </div>
+    </div>
+</div>
