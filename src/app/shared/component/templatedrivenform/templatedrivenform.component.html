@@ -1,0 +1,88 @@
+<div class="container mt-5">
+    <h3 class="bg-success text-center p-3">Template Driven Form</h3>
+    <div class="row">
+        <div class="col-md-7 offset-2">
+            <div class="card">
+                <div class="card-body">
+                    <form action="" #Employeeform="ngForm" (ngSubmit)="showEmployee()">
+                        <div class="form-group">
+                            <label for="">Employee Name</label>
+                            <input type="text" class="form-control" #name="ngModel" name="name" ngModel required
+                                id="name" minlength="5" maxlength="30" pattern="^[a-zA-Z ]+$">
+                            <strong class="text-danger" *ngIf="name.touched && name.hasError('required')">Employee Name
+                                is Required</strong>
+                            <ng-container>
+                                <strong class="text-danger" *ngIf="name.dirty &&name.hasError('minlength')">Name Length
+                                    should be characters {{name.errors?.['minlength'].requiredLength}} and Actual length
+                                    is
+                                    {{name.errors?.['minlength'].actualLength}}</strong>
+                                <strong class="text-danger" *ngIf="name.dirty &&name.hasError('maxlength')">Name Length
+                                    should be characters {{name.errors?.['maxlength'].requiredLength}} and Actual length
+                                    is
+                                    {{name.errors?.['maxlength'].actualLength}}</strong>
+                                <strong class="text-danger" *ngIf="name.dirty && name.hasError('pattern')"> Only
+                                    alphabets and spaces are allowed</strong>
+                            </ng-container>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="">Email</label>
+                            <input type="text" class="form-control" #email="ngModel" name="email" ngModel
+                                pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" required>
+                            <strong class="text-danger" *ngIf="email.touched && email.hasError('required')">Email is
+                                Required</strong>
+                            <strong class="text-danger" *ngIf="email.dirty && email.hasError('pattern')">Pattern is
+                                Mismatching</strong>
+                        </div>
+                        <div class="form-group">
+                            <label for="">Salary</label>
+                            <input type="text" class="form-control" #salary="ngModel" name="salary" ngModel required
+                                minlength="10000" pattern="^(10000|[1-9][0-9]{4,5}|1000000)$">
+                            <strong class="text-danger" *ngIf="salary.touched && salary.hasError('required')">Salary is
+                                Required</strong>
+                            <strong class="text-danger" *ngIf="salary.dirty && salary.hasError('pattern')">
+                                Salary must be between 10000 and 1000000.
+                            </strong>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="">Position</label>
+                            <input type="text" class="form-control" #position="ngModel" name="position" ngModel required
+                                pattern="^[a-zA-Z ]+$">
+                            <strong class="text-danger"
+                                *ngIf="position.touched && position.hasError('required')">Position
+                                is Required</strong>
+                            <strong class="text-danger" *ngIf="position.dirty && position.hasError('pattern')">
+                                Only alphabets and spaces are allowed.
+                            </strong>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="">Experience</label>
+                            <input type="text" class="form-control" #experience="ngModel" name="experience" ngModel
+                                required minlength="0" maxlength="40">
+
+                            <strong class="text-danger" *ngIf="experience.touched && experience.hasError('required')">
+                                Experience is Required
+                            </strong>
+
+                            <ng-container>
+                                <strong class="text-danger"
+                                    *ngIf="experience.dirty && experience.hasError('minlength')"> Experience cannot be
+                                    negative
+                                </strong>
+
+                                <strong class="text-danger"
+                                    *ngIf="experience.dirty && experience.hasError('maxlength')">
+                                    Maximum 40 years allowed
+                                </strong>
+                            </ng-container>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

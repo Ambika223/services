@@ -12,9 +12,9 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDialogModule } from '@angular/material/dialog';
 
-
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { PassengerModule } from './shared/component/passenger.module';
+
 
 
 @NgModule({
@@ -23,7 +23,7 @@ import { PassengerModule } from './shared/component/passenger.module';
     PostoneComponent,
     PosttwoComponent,
     PostthreeComponent,
-
+    
   ],
   imports: [
     BrowserModule,

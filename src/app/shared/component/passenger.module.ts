@@ -6,22 +6,27 @@ import { CommonModule } from "@angular/common";
 import { MatButtonModule } from "@angular/material/button";
 import { MatCardModule } from "@angular/material/card";
 import { GetconfirmComponent } from './getconfirm/getconfirm.component';
+import { TemplatedrivenformComponent } from './templatedrivenform/templatedrivenform.component';
+import { FormsModule } from "@angular/forms";
 
 @NgModule({
     declarations: [
         PassdashboardComponent,
         PassCardComponent,
         PassCountComponent,
-        GetconfirmComponent
+        GetconfirmComponent,
+        TemplatedrivenformComponent
     ],
     imports: [
         CommonModule,
         MatButtonModule,
-        MatCardModule
+        MatCardModule,
+        FormsModule
 
     ],
     exports: [
-        PassdashboardComponent
+        PassdashboardComponent,
+        TemplatedrivenformComponent
     ]
 })
 export class PassengerModule { }
